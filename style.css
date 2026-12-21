@@ -181,6 +181,11 @@ h1, h2, p, dl, dd, dt { margin: 0; }
 /* ==========================================================
    7. COUPLE CAROUSEL
    ========================================================== */
+
+/* ==========================================================
+   7. COUPLE CAROUSEL
+   ========================================================== */
+
 .couple {
   background-color: #671216;
   background-image:
@@ -206,8 +211,8 @@ h1, h2, p, dl, dd, dt { margin: 0; }
 
   margin: clamp(32px, 6vw, 60px) auto 0;
 
-  /* Equal left and right spacing */
-  padding: 28px 30px;
+  /* Frame spacing */
+  padding: 22px 30px 0;
 
   border: none;
   background: transparent;
@@ -217,11 +222,13 @@ h1, h2, p, dl, dd, dt { margin: 0; }
   user-select: none;
 }
 
-/* Decorative border */
+/* Ornate decorative frame */
 .carousel::before {
   content: "";
   position: absolute;
-  inset: 0;
+
+  /* Leave room below for navigation dots */
+  inset: 0 0 25px 0;
 
   background-image: url("assets/intro-border.png");
   background-size: 100% 100%;
@@ -232,14 +239,16 @@ h1, h2, p, dl, dd, dt { margin: 0; }
   z-index: 2;
 }
 
-/* Carousel photos */
+/* Carousel image area */
 .carousel-track {
   position: relative;
+  z-index: 1;
+
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+
   background: var(--parchment);
-  z-index: 1;
 }
 
 .carousel-slide {
@@ -260,7 +269,7 @@ h1, h2, p, dl, dd, dt { margin: 0; }
   pointer-events: none;
 }
 
-/* Navigation dots */
+/* Navigation dots BELOW the frame */
 .carousel-dots {
   position: relative;
   z-index: 3;
@@ -272,76 +281,199 @@ h1, h2, p, dl, dd, dt { margin: 0; }
 
   width: 100%;
   margin: 16px auto 0;
+  padding-bottom: 12px;
 }
 
 .carousel-dot {
   width: 10px;
   height: 10px;
   padding: 0;
+  flex-shrink: 0;
+
   border-radius: 50%;
-  border: 1px solid var(--burgundy);
+  border: 1px solid #D7BC7E;
   background: transparent;
+
   cursor: pointer;
   transition: background .4s ease;
-  flex-shrink: 0;
 }
 
 .carousel-dot.is-active {
-  background: var(--burgundy);
+  background: #D7BC7E;
 }
 
+
 /* ==========================================================
-   8. EVENT DETAILS
+   4. INTERACTIVE VENUE SCROLLS
    ========================================================== */
+
 .details {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(184,145,74,.12), transparent 60%),
-    linear-gradient(180deg, #5C1A22 0%, #3E0F17 100%);
+  background-color: #671216;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(103, 18, 22, 0.15) 0%,
+      rgba(103, 18, 22, 0.15) 100%
+    ),
+    url("assets/paper_texture.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: clamp(60px, 9vw, 100px) 0;
+  overflow: hidden;
 }
-.details-card {
-  background: linear-gradient(180deg, var(--ivory), var(--parchment));
-  color: var(--burgundy);
+
+.scroll-heading {
   text-align: center;
-  padding: clamp(28px, 5vw, 56px) clamp(20px, 5vw, 60px);
-  box-shadow: 0 22px 50px rgba(0,0,0,.4);
+  padding: 0 20px;
+  margin-bottom: 55px;
 }
-.details-card .eyebrow { color: var(--madder); }
-.details-card .h-display { color: var(--burgundy); }
-.pair {
+
+.scroll-stack {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+/* Individual scroll */
+
+.pull-scroll {
+  --progress: 0;
+
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+
+  min-height: 112px;
+  position: relative;
+}
+
+/* Parchment revealed by pulling left */
+
+.scroll-panel {
+  flex: 0 0 calc((min(100vw, 650px) - 82px) * var(--progress));
+
+  min-width: 0;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #E9D7B5;
+  background-image: url("assets/paper_texture.png");
+  background-size: cover;
+  background-position: center;
+
+  border: 1px solid rgba(215, 188, 126, .8);
+  border-right: none;
+
+  transition: flex-basis .45s cubic-bezier(.2,.7,.2,1);
+}
+
+.scroll-content {
+  width: calc(min(100vw, 650px) - 82px);
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 18px 24px;
+  text-align: center;
+  color: #671216;
+}
+
+.scroll-label {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .28em;
+  color: #956D3B;
+  margin-bottom: 9px;
+}
+
+.scroll-content h3 {
   font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 3.4vw, 2rem);
-  margin: .4rem 0;
-}
-.amp {
-  font-family: var(--font-script);
-  color: var(--madder);
-  font-size: 1.3em;
-  padding: 0 .3em;
-}
-.info-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  margin-top: clamp(20px, 4vw, 32px);
-}
-.info {
-  padding: 14px 10px;
-  border-top: 1px solid rgba(176,141,76,.4);
-  border-bottom: 1px solid rgba(176,141,76,.4);
-}
-.info dt {
-  font-size: clamp(.8rem, 1.4vw, .95rem);
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: var(--madder);
-  margin-bottom: 4px;
-}
-.info dd {
-  font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
-  color: var(--burgundy);
+  font-size: clamp(1.1rem, 3vw, 1.7rem);
+  font-weight: normal;
+  line-height: 1.4;
   overflow-wrap: anywhere;
+  margin: 0;
 }
+
+.scroll-content p {
+  margin: 7px 0 0;
+  font-size: .9rem;
+  color: #895B3B;
+}
+
+/* Rolled parchment handle */
+
+.scroll-handle {
+  flex: 0 0 58px;
+  width: 58px;
+  min-height: 112px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    90deg,
+    #B18A50,
+    #E2C68E,
+    #B18A50
+  );
+
+  border: 1px solid #D7BC7E;
+  color: #671216;
+
+  font-family: var(--font-script);
+  font-size: 2rem;
+
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scroll-handle:active {
+  cursor: grabbing;
+}
+
+.pull-scroll.is-open .scroll-panel {
+  border-radius: 3px 0 0 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .scroll-stack {
+    gap: 18px;
+    padding: 0 8px;
+  }
+
+  .pull-scroll,
+  .scroll-handle {
+    min-height: 100px;
+  }
+
+  .scroll-handle {
+    flex-basis: 50px;
+    width: 50px;
+  }
+
+  .scroll-content {
+    padding: 14px 12px;
+  }
+}
+
 
 /* ==========================================================
    9. VENUE

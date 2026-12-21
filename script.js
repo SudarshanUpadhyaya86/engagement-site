@@ -82,3 +82,73 @@ if (carousel) {
   startAuto();
 }
 })();
+
+
+/* ==========================================================
+   HORIZONTAL PARCHMENT SCROLL INTERACTION
+   ========================================================== */
+
+document.querySelectorAll("[data-scroll]").forEach((scroll) => {
+  const handle = scroll.querySelector(".scroll-handle");
+
+  let progress = 0;
+  let startX = 0;
+  let startProgress = 0;
+  let dragging = false;
+  let moved = false;
+
+  const maxDistance = Math.min(window.innerWidth, 650) - 82;
+
+  function setProgress(value) {
+    progress = Math.max(0, Math.min(1, value));
+
+    scroll.style.setProperty("--progress", progress);
+    scroll.classList.toggle("is-open", progress >= 0.95);
+
+    handle.setAttribute(
+      "aria-expanded",
+      progress >= 0.95 ? "true" : "false"
+    );
+  }
+
+  handle.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startProgress = progress;
+
+    handle.setPointerCapture(e.pointerId);
+  });
+
+  handle.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+
+    const distance = startX - e.clientX;
+
+    if (Math.abs(distance) > 5) {
+      moved = true;
+    }
+
+    const nextProgress = startProgress + distance / maxDistance;
+    setProgress(nextProgress);
+  });
+
+  handle.addEventListener("pointerup", () => {
+    if (!dragging) return;
+
+    dragging = false;
+
+    if (!moved) {
+      setProgress(progress >= 0.5 ? 0 : 1);
+    } else {
+      setProgress(progress >= 0.45 ? 1 : 0);
+    }
+  });
+
+  handle.addEventListener("pointercancel", () => {
+    dragging = false;
+    setProgress(progress >= 0.45 ? 1 : 0);
+  });
+
+  setProgress(0);
+});
